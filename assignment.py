@@ -10,9 +10,14 @@ def IsEmpty():
     global HeadPointer, TailPointer, NumberItems
     if NumberItems == 0:
         return True
+    else:
+        return False
 
 def IsFull():
-    if NumberItems != 5:
+    global HeadPointer, TailPointer, NumberItems
+    if NumberItems == 5:
+        return True
+    else:
         return False
 
 
@@ -148,12 +153,12 @@ def Peek():
 
 def ShowQueue():
     global Queue, HeadPointer, TailPointer, NumberItems
-    st = ""
     if NumberItems == 0:
-        return -1
-    for i in range(NumberItems):
-        st = st + str(Queue[(HeadPointer + i) % 5]) + " "
-    return st
+        return ""
+    st = ""
+    for k in range(NumberItems):
+        st = st + str(Queue[(HeadPointer + k) % 5]) + " "
+    return st.strip()
 
 
 # Exercise 5
