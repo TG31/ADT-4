@@ -1,49 +1,208 @@
-# You can remove 'pass' if you written code in the function
-# Do NOT use .append() or .pop() inside Enqueue() and Dequeue() - move the pointers yourself.
-
 # Exercise 1
 Queue = []
 HeadPointer = -1
 TailPointer = -1
 NumberItems = 0
-# Write code here to fill Queue with 5 elements, all -1
-
+for i in range(5):
+    Queue.append(-1)
 
 def IsEmpty():
-    # Write your code here
-    pass
-
+    global HeadPointer, TailPointer, NumberItems
+    if NumberItems == 0:
+        return True
 
 def IsFull():
-    # Write your code here
-    pass
+    if NumberItems != 5:
+        return False
 
 
 # Exercise 2
+Queue = []
+HeadPointer = -1
+TailPointer = -1
+NumberItems = 0
+for i in range(5):
+    Queue.append(-1)
+
 def Enqueue(Data):
-    # Write your code here
-    pass
+    global Queue, HeadPointer, TailPointer, NumberItems
+    if NumberItems == 5:
+        return False
+    if NumberItems == 0:
+        HeadPointer = 0
+        TailPointer = 0
+    else:
+        TailPointer += 1
+        if TailPointer == 5:
+            TailPointer = 0
+    Queue[TailPointer] = Data
+    NumberItems += 1
+    return True
+
+for x in [10, 20, 30, 40, 50]:
+    Enqueue(x)
+
+def Dequeue():
+    global Queue, HeadPointer, TailPointer, NumberItems
+    if NumberItems == 0:
+        return -1
+    Data = Queue[HeadPointer]
+    NumberItems -= 1
+    if NumberItems == 0:
+        HeadPointer = -1
+        TailPointer = -1
+    else:
+        HeadPointer += 1
+        if HeadPointer == 5:
+            HeadPointer = 0
+    return Data
 
 
 # Exercise 3
+Queue = []
+HeadPointer = -1
+TailPointer = -1
+NumberItems = 0
+for i in range(5):
+    Queue.append(-1)
+
+def Enqueue(Data):
+    global Queue, HeadPointer, TailPointer, NumberItems
+    if NumberItems == 5:
+        return False
+    if NumberItems == 0:
+        HeadPointer = 0
+        TailPointer = 0
+    else:
+        TailPointer += 1
+        if TailPointer == 5:
+            TailPointer = 0
+    Queue[TailPointer] = Data
+    NumberItems += 1
+    return True
+
 def Dequeue():
-    # Write your code here
-    pass
+    global Queue, HeadPointer, TailPointer, NumberItems
+    if NumberItems == 0:
+        return -1
+    Data = Queue[HeadPointer]
+    NumberItems -= 1
+    if NumberItems == 0:
+        HeadPointer = -1
+        TailPointer = -1
+    else:
+        HeadPointer += 1
+        if HeadPointer == 5:
+            HeadPointer = 0
+    return Data
 
 
 # Exercise 4
-def Peek():
-    # Write your code here
-    pass
+Queue = []
+HeadPointer = -1
+TailPointer = -1
+NumberItems = 0
+for i in range(5):
+    Queue.append(-1)
 
+def Enqueue(Data):
+    global Queue, HeadPointer, TailPointer, NumberItems
+    if NumberItems == 5:
+        return False
+    if NumberItems == 0:
+        HeadPointer = 0
+        TailPointer = 0
+    else:
+        TailPointer += 1
+        if TailPointer == 5:
+            TailPointer = 0
+    Queue[TailPointer] = Data
+    NumberItems += 1
+    return True
+
+for x in [10, 20, 30, 40, 50]:
+    Enqueue(x)
+
+def Dequeue():
+    global Queue, HeadPointer, TailPointer, NumberItems
+    if NumberItems == 0:
+        return -1
+    Data = Queue[HeadPointer]
+    NumberItems -= 1
+    if NumberItems == 0:
+        HeadPointer = -1
+        TailPointer = -1
+    else:
+        HeadPointer += 1
+        if HeadPointer == 5:
+            HeadPointer = 0
+    return Data
+
+def Peek():
+    global Queue, HeadPointer, TailPointer, NumberItems
+    if NumberItems == 0:
+        return -1
+    else:
+        Data = Queue[HeadPointer]
+        return Data
 
 def ShowQueue():
-    # Write your code here
-    pass
+    global Queue, HeadPointer, TailPointer, NumberItems
+    st = ""
+    if NumberItems == 0:
+        return -1
+    for i in range(NumberItems):
+        st = st + str(Queue[(HeadPointer + i) % 5]) + " "
+    return st
 
 
 # Exercise 5
-def Playlist(Songs, Plays):
-    # Write your code here
-    pass
+Queue = []
+HeadPointer = -1
+TailPointer = -1
+NumberItems = 0
+for i in range(5):
+    Queue.append(-1)
 
+def Enqueue(data):
+    global Queue, HeadPointer, TailPointer, NumberItems
+    if NumberItems == 5:
+        return False
+    if NumberItems == 0:
+        HeadPointer = 0
+        TailPointer = 0
+    else:
+        TailPointer += 1
+        if TailPointer == 5:
+            TailPointer = 0
+    Queue[TailPointer] = data
+    NumberItems += 1
+    return True
+
+def Dequeue():
+    global Queue, HeadPointer, TailPointer, NumberItems
+    if NumberItems == 0:
+        return -1
+    Data = Queue[HeadPointer]
+    NumberItems -= 1
+    if NumberItems == 0:
+        HeadPointer = -1
+        TailPointer = -1
+    else:
+        HeadPointer += 1
+        if HeadPointer == 5:
+            HeadPointer = 0
+    return Data
+
+def Playlist(Songs, Plays):
+    global Queue, HeadPointer, TailPointer, NumberItems
+    for song in Songs:
+        Enqueue(song)
+    played_songs = []
+    for j in range(Plays):
+        current_songs = Dequeue()
+        if current_songs == -1:
+            break
+        played_songs.append(current_songs)
+        Enqueue(current_songs)
+    return played_songs
