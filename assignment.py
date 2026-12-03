@@ -19,6 +19,8 @@ def IsFull():
         return True
     else:
         return False
+print(IsEmpty())
+print(IsFull())
 
 
 # Exercise 2
