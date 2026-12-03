@@ -201,6 +201,11 @@ def Dequeue():
 
 def Playlist(Songs, Plays):
     global Queue, HeadPointer, TailPointer, NumberItems
+    for i in range(5):
+        Queue[i] = -1
+    HeadPointer = -1
+    TailPointer = -1
+    NumberItems = 0
     for song in Songs:
         Enqueue(song)
     played_songs = []
