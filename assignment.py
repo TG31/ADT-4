@@ -205,9 +205,9 @@ def Playlist(Songs, Plays):
         Enqueue(song)
     played_songs = []
     for j in range(Plays):
-        current_songs = Dequeue()
-        if current_songs == -1:
+        current_song = Dequeue()
+        if current_song == -1:
             break
-        played_songs.append(current_songs)
-        Enqueue(current_songs)
+        played_songs.append(current_song)
+        Enqueue(current_song)
     return played_songs
